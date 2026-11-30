@@ -1,0 +1,18 @@
+image:
+  repository: justica-api
+  tag: dev
+  pullPolicy: IfNotPresent
+replicaCount: 1
+service:
+  type: ClusterIP
+  port: 3000
+api:
+  port: 3000
+  prefix: api/v1
+postgres:
+  image: postgres:16-alpine
+  database: justica_test
+  username: justica_test
+  # Palavra-passe apenas local para laboratório; substituir por Secret seguro fora do Git.
+  password: local-only-change-me
+  storage: 2Gi
